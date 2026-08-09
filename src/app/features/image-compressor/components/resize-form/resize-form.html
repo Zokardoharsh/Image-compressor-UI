@@ -1,0 +1,78 @@
+<section class="resize-card">
+
+  <div class="section-header">
+    <h2>Resize image</h2>
+
+    <p>
+      Choose the dimensions for your compressed image.
+    </p>
+  </div>
+
+  <div class="dimensions">
+
+    <div class="field">
+      <label for="width">Width</label>
+
+      <div class="input-wrapper">
+        <input
+          id="width"
+          type="number"
+          min="1"
+          [(ngModel)]="width"
+          placeholder="Width"
+          [disabled]="disabled"
+        />
+
+        <span>px</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="height">Height</label>
+
+      <div class="input-wrapper">
+        <input
+          id="height"
+          type="number"
+          min="1"
+          [(ngModel)]="height"
+          placeholder="Height"
+          [disabled]="disabled"
+        />
+
+        <span>px</span>
+      </div>
+    </div>
+
+  </div>
+
+  <label class="aspect-ratio">
+
+    <input
+      type="checkbox"
+      [(ngModel)]="maintainAspectRatio"
+      [disabled]="disabled"
+    />
+
+    <span>
+      Maintain aspect ratio
+    </span>
+
+  </label>
+
+  <button
+    type="button"
+    class="compress-button"
+    [disabled]="
+      disabled ||
+      width === null ||
+      height === null ||
+      width <= 0 ||
+      height <= 0
+    "
+    (click)="onResize()"
+  >
+    Compress image
+  </button>
+
+</section>

@@ -1,1 +1,37 @@
-<p>image-compressor works!</p>
+<p>
+  Resize your images quickly and easily without compromising
+  the quality you need.
+</p>
+
+<app-image-upload
+  (imageSelected)="onImageSelected($event)"
+/>
+
+@if (selectedFile) {
+  <app-image-preview
+    [file]="selectedFile"
+  />
+}
+
+<app-resize-form
+  [disabled]="selectedFile === null || isResizing"
+  (resizeRequested)="onResizeRequested($event)"
+/>
+
+@if (isResizing) {
+  <div class="status loading">
+    Resizing image...
+  </div>
+}
+
+@if (errorMessage) {
+  <div class="status error">
+    {{ errorMessage }}
+  </div>
+}
+
+@if (resizeResult) {
+  <app-compression-result
+    [result]="resizeResult"
+  />
+}

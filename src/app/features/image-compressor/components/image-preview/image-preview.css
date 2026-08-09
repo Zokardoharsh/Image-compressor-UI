@@ -1,0 +1,59 @@
+.preview-card {
+  width: 100%;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.preview-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 280px;
+  padding: 24px;
+
+  background: #f7f7f7;
+}
+
+.preview-image {
+  display: block;
+
+  max-width: 100%;
+  max-height: 400px;
+
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.file-details {
+  padding: 16px 20px;
+}
+
+.file-name {
+  font-size: 16px;
+  font-weight: 600;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 8px;
+
+  font-size: 13px;
+  color: #666;
+}
+
+.file-meta span {
+  padding: 4px 8px;
+
+  border-radius: 6px;
+  background: #f2f2f2;
+}

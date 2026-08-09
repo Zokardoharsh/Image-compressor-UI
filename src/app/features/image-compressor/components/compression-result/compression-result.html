@@ -1,0 +1,35 @@
+@if (result) {
+
+  <div class="result-card">
+
+    <div class="result-icon">
+      ✓
+    </div>
+
+    <div class="result-content">
+
+      <h3>
+        Image resized successfully
+      </h3>
+
+      <p>
+        {{ result.message }}
+      </p>
+
+      <div class="image-id">
+        Image ID:
+        <strong>{{ result.imageId }}</strong>
+      </div>
+
+      <button
+        type="button"
+        class="download-button"
+      >
+        Download Image
+      </button>
+
+    </div>
+
+  </div>
+
+}

@@ -1,0 +1,45 @@
+@if (file && previewUrl) {
+
+  <div class="preview-card">
+
+    <div class="preview-image-container">
+      <img
+        [src]="previewUrl"
+        [alt]="fileName"
+        class="preview-image"
+      />
+    </div>
+
+    <div class="file-details">
+
+      <div class="file-name">
+        {{ fileName }}
+      </div>
+
+      <div class="file-meta">
+
+        <span>
+          {{ fileType }}
+        </span>
+
+        <span>
+          .{{ fileExtension.toLowerCase() }}
+        </span>
+
+        @if (imageWidth !== null && imageHeight !== null) {
+          <span>
+            {{ imageWidth }} × {{ imageHeight }} px
+          </span>
+        }
+
+        <span>
+          {{ fileSize }}
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

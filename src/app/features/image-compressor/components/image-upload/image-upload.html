@@ -1,0 +1,38 @@
+<section
+  class="upload-card"
+  [class.dragging]="isDragging"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+
+  <div class="upload-content">
+
+    <div class="upload-icon">
+      ↑
+    </div>
+
+    <h2>Drop your image here</h2>
+
+    <p class="upload-description">
+      or choose an image from your computer
+    </p>
+
+    <label class="choose-button">
+      Choose image
+
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        (change)="onFileSelected($event)"
+        hidden
+      />
+    </label>
+
+    <p class="upload-hint">
+      JPG, PNG or WebP · Maximum 20 MB
+    </p>
+
+  </div>
+
+</section>
