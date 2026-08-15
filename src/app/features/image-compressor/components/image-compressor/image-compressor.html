@@ -1,37 +1,84 @@
-<p>
-  Resize your images quickly and easily without compromising
-  the quality you need.
-</p>
-
-<app-image-upload
-  (imageSelected)="onImageSelected($event)"
-/>
-
-@if (selectedFile) {
-  <app-image-preview
-    [file]="selectedFile"
-  />
-}
-
-<app-resize-form
-  [disabled]="selectedFile === null || isResizing"
-  (resizeRequested)="onResizeRequested($event)"
-/>
-
-@if (isResizing) {
-  <div class="status loading">
-    Resizing image...
+<div class="image-compressor-container">
+  <div class="header">
+    <h1>Image Compressor & Resizer</h1>
+    <p>
+      Resize your images quickly and easily or compress them to a specific file size
+      while maintaining quality.
+    </p>
   </div>
-}
 
-@if (errorMessage) {
-  <div class="status error">
-    {{ errorMessage }}
-  </div>
-}
-
-@if (resizeResult) {
-  <app-compression-result
-    [result]="resizeResult"
+  <!-- Image Upload -->
+  <app-image-upload
+    (imageSelected)="onImageSelected($event)"
   />
-}
+
+  <!-- Image Preview -->
+  @if (selectedFilePreviewUrl) {
+    <div class="preview-container">
+      <img [src]="selectedFilePreviewUrl" alt="Preview" class="preview-image" />
+    </div>
+  }
+
+  <!-- Feature Tabs -->
+  @if (selectedFile) {
+    <div class="tabs">
+      <button
+        class="tab-button"
+        [class.active]="resizeMode === 'dimensions'"
+        (click)="switchMode('dimensions')"
+      >
+        📐 Resize by Dimensions
+      </button>
+      <button
+        class="tab-button"
+        [class.active]="resizeMode === 'target-kb'"
+        (click)="switchMode('target-kb')"
+      >
+        📦 Compress to Size
+      </button>
+    </div>
+  }
+
+  <!-- Feature 1: Resize by Dimensions -->
+  @if (selectedFile && resizeMode === 'dimensions') {
+    <app-resize-form
+      [disabled]="isProcessing"
+      (resizeRequested)="onResizeByDimensionsRequested($event)"
+    />
+  }
+
+  <!-- Feature 2: Resize by Target KB -->
+  @if (selectedFile && resizeMode === 'target-kb') {
+    <app-kb-target-form
+      [disabled]="isProcessing"
+      (compressRequested)="onResizeByTargetKBRequested($event)"
+    />
+  }
+
+  <!-- Loading Indicator -->
+  @if (isProcessing) {
+    <div class="status loading">
+      <div class="spinner"></div>
+      <p>Processing your image...</p>
+    </div>
+  }
+
+  <!-- Error Message -->
+  @if (errorMessage) {
+    <div class="status error">
+      <span class="error-icon">⚠</span>
+      <div>
+        <p class="error-title">Oops! Something went wrong</p>
+        <p class="error-message">{{ errorMessage }}</p>
+      </div>
+    </div>
+  }
+
+  <!-- Results -->
+  @if (resizeResult) {
+    <app-compression-result
+      [result]="resizeResult"
+      (download)="downloadResult()"
+    />
+  }
+</div>

@@ -1,0 +1,52 @@
+<div class="kb-target-form">
+  <div class="form-group">
+    <label for="targetSizeKB">Target File Size (KB)</label>
+    <input
+      id="targetSizeKB"
+      type="number"
+      [(ngModel)]="targetSizeKB"
+      [disabled]="disabled"
+      min="1"
+      placeholder="Enter target size (e.g., 300)"
+      class="form-input"
+    />
+    <small class="hint">Resize image to approximately this size while maintaining aspect ratio.</small>
+  </div>
+
+  <div class="form-group">
+    <label for="format">Output Format (Optional)</label>
+    <select
+      id="format"
+      [(ngModel)]="format"
+      [disabled]="disabled"
+      class="form-select"
+    >
+      <option *ngFor="let fmt of formats" [value]="fmt">
+        {{ formatLabels[fmt] }}
+      </option>
+    </select>
+    <small class="hint">Leave blank to use original format.</small>
+  </div>
+
+  <div *ngIf="validationMessage" class="error-message">
+    {{ validationMessage }}
+  </div>
+
+  <button
+    (click)="onCompress()"
+    [disabled]="disabled"
+    class="btn btn-primary"
+  >
+    Compress Image
+  </button>
+
+  <div class="info-box">
+    <h4>How It Works</h4>
+    <ul>
+      <li>The image will be compressed to your target size</li>
+      <li>Aspect ratio is always preserved</li>
+      <li>Output size will be ≤ target, within ±2KB tolerance</li>
+      <li>Quality is optimized automatically</li>
+    </ul>
+  </div>
+</div>

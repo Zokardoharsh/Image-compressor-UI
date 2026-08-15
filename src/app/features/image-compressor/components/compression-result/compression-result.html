@@ -1,35 +1,81 @@
 @if (result) {
-
-  <div class="result-card">
-
-    <div class="result-icon">
-      ✓
-    </div>
-
-    <div class="result-content">
-
-      <h3>
-        Image resized successfully
-      </h3>
-
-      <p>
-        {{ result.message }}
-      </p>
-
-      <div class="image-id">
-        Image ID:
-        <strong>{{ result.imageId }}</strong>
+  <div class="result-container">
+    <div class="result-card">
+      <div class="result-header">
+        <div class="result-icon success">✓</div>
+        <h3>{{ result.message }}</h3>
       </div>
 
+      <!-- Compression Statistics -->
+      @if (compressionStats) {
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Compression Ratio</span>
+            <span class="stat-value">{{ compressionStats.compressionRatio }}%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Size Reduction</span>
+            <span class="stat-value">{{ formatBytes(compressionStats.sizeReduction * 1024) }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Aspect Ratio</span>
+            <span class="stat-value" [class.preserved]="compressionStats.aspectRatioPreserved">
+              {{ compressionStats.aspectRatioPreserved ? 'Preserved' : 'Modified' }}
+            </span>
+          </div>
+        </div>
+      }
+
+      <!-- File Information -->
+      <div class="file-info">
+        <h4>Original File</h4>
+        <div class="info-row">
+          <span class="label">Filename:</span>
+          <span class="value">{{ result.originalFilename }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Size:</span>
+          <span class="value">{{ formatBytes(result.originalSize) }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Dimensions:</span>
+          <span class="value">{{ result.originalWidth }}×{{ result.originalHeight }} px</span>
+        </div>
+      </div>
+
+      <!-- Output Information -->
+      <div class="file-info">
+        <h4>Output File</h4>
+        <div class="info-row">
+          <span class="label">Filename:</span>
+          <span class="value">{{ result.outputFilename }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Size:</span>
+          <span class="value">{{ formatBytes(result.outputSize) }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Dimensions:</span>
+          <span class="value">{{ result.outputWidth }}×{{ result.outputHeight }} px</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Format:</span>
+          <span class="value">{{ result.format | uppercase }}</span>
+        </div>
+      </div>
+
+      <!-- Download Button -->
       <button
         type="button"
-        class="download-button"
+        class="btn btn-primary download-button"
+        (click)="onDownload()"
       >
-        Download Image
+        ⬇ Download {{ result.outputFilename }}
       </button>
 
+      <div class="download-url-info">
+        <small>File will be downloaded from: {{ result.downloadUrl }}</small>
+      </div>
     </div>
-
   </div>
-
 }

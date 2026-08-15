@@ -1,78 +1,112 @@
-<section class="resize-card">
+<section class="resize-form-card">
 
   <div class="section-header">
-    <h2>Resize image</h2>
-
+    <h2>📐 Resize by Dimensions</h2>
     <p>
-      Choose the dimensions for your compressed image.
+      Choose exact dimensions for your image.
+      The aspect ratio will be adjusted as needed.
     </p>
   </div>
 
-  <div class="dimensions">
+  <!-- Dimension Inputs -->
+  <div class="dimensions-grid">
 
-    <div class="field">
-      <label for="width">Width</label>
-
+    <div class="form-field">
+      <label for="width">Width (pixels)</label>
       <div class="input-wrapper">
         <input
           id="width"
           type="number"
           min="1"
           [(ngModel)]="width"
-          placeholder="Width"
           [disabled]="disabled"
+          placeholder="e.g., 800"
+          class="form-input"
         />
-
-        <span>px</span>
+        <span class="input-unit">px</span>
       </div>
+      <small class="help-text">Leave empty to auto-calculate</small>
     </div>
 
-    <div class="field">
-      <label for="height">Height</label>
-
+    <div class="form-field">
+      <label for="height">Height (pixels)</label>
       <div class="input-wrapper">
         <input
           id="height"
           type="number"
           min="1"
           [(ngModel)]="height"
-          placeholder="Height"
           [disabled]="disabled"
+          placeholder="e.g., 600"
+          class="form-input"
         />
-
-        <span>px</span>
+        <span class="input-unit">px</span>
       </div>
+      <small class="help-text">Leave empty to auto-calculate</small>
     </div>
 
   </div>
 
-  <label class="aspect-ratio">
+  <!-- Format Selection -->
+  <div class="form-field">
+    <label for="format">Output Format (Optional)</label>
+    <select
+      id="format"
+      [(ngModel)]="format"
+      [disabled]="disabled"
+      class="form-select"
+    >
+      <option *ngFor="let fmt of formats" [value]="fmt">
+        {{ formatLabels[fmt] }}
+      </option>
+    </select>
+    <small class="help-text">Leave blank to keep original format</small>
+  </div>
 
+  <!-- Aspect Ratio Toggle -->
+  <div class="form-field checkbox-field">
     <input
+      id="aspectRatio"
       type="checkbox"
       [(ngModel)]="maintainAspectRatio"
       [disabled]="disabled"
+      (change)="onAspectRatioChange()"
+      class="checkbox-input"
     />
-
-    <span>
+    <label for="aspectRatio" class="checkbox-label">
       Maintain aspect ratio
-    </span>
+    </label>
+    <small class="help-text">
+      Auto-enabled if only one dimension is provided
+    </small>
+  </div>
 
-  </label>
+  <!-- Validation Message -->
+  @if (validationMessage) {
+    <div class="validation-message error">
+      <span class="icon">⚠</span>
+      <span>{{ validationMessage }}</span>
+    </div>
+  }
 
+  <!-- Info Box -->
+  <div class="info-box">
+    <h4>How this works:</h4>
+    <ul>
+      <li><strong>Both dimensions:</strong> Image stretched/squeezed to exact size</li>
+      <li><strong>One dimension:</strong> Other calculated to maintain aspect ratio</li>
+      <li><strong>Format:</strong> Optional conversion (JPEG, PNG, WebP)</li>
+    </ul>
+  </div>
+
+  <!-- Action Button -->
   <button
     type="button"
-    class="compress-button"
-    [disabled]="
-      disabled ||
-      width === null ||
-      height === null ||
-      width <= 0 ||
-      height <= 0
-    "
+    class="btn btn-primary resize-button"
+    [disabled]="disabled || !width && !height"
     (click)="onResize()"
   >
-    Compress image
+    ↻ Resize Image
   </button>
 
 </section>
